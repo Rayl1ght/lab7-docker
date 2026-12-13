@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-python
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-python
+  template:
+    metadata:
+      labels:
+        app: service-python
+    spec:
+      containers:
+        - name: service-python
+          image: service-python:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8078
+              protocol: TCP

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-backend
+spec:
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: service-backend
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: service-backend
+    spec:
+      containers:
+        - name: service-backend
+          image: service-backend:latest
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8079
+              protocol: TCP

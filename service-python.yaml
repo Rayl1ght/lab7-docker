@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-python
+spec:
+  selector:
+    app: service-python
+  ports:
+    - port: 8078
+      targetPort: 8078
+      protocol: TCP
+  type: ClusterIP

@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: service-python-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /say
+            pathType: Prefix
+            backend:
+              service:
+                name: service-python
+                port:
+                  number: 8078
